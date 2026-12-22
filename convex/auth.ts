@@ -14,6 +14,9 @@ export const authComponent = createClient<DataModel>(components.betterAuth);
 export const createAuth = (ctx: GenericCtx<DataModel>) => {
   return betterAuth({
     baseURL: siteUrl,
+    // Production redirects to www, but SITE_URL is the apex domain. Newer
+    // Better Auth versions reject even the first login from an untrusted origin.
+    trustedOrigins: ["https://www.openverein.eu"],
     database: authComponent.adapter(ctx),
     emailAndPassword: {
       revokeSessionsOnPasswordReset: true,

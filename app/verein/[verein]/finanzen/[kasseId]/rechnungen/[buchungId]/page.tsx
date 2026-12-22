@@ -952,7 +952,6 @@ export default function RechnungenPage() {
                         mode="single"
                         selected={rechnungDatum}
                         onSelect={setRechnungDatum}
-                        initialFocus
                       />
                     </PopoverContent>
                   </Popover>
@@ -1194,7 +1193,6 @@ export default function RechnungenPage() {
                         mode="single"
                         selected={rechnungDatum}
                         onSelect={setRechnungDatum}
-                        initialFocus
                       />
                     </PopoverContent>
                   </Popover>

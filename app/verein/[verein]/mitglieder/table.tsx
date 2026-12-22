@@ -1,14 +1,9 @@
 "use client";
 
 import { api } from "@/convex/_generated/api";
-import {
-  flexRender,
-  getCoreRowModel,
-  getPaginationRowModel,
-  useReactTable,
-} from "@tanstack/react-table";
+import { flexRender, useTable } from "@tanstack/react-table";
 import { Preloaded, usePreloadedQuery } from "convex/react";
-import { columns } from "./columns";
+import { columns, features } from "./columns";
 import {
   Table,
   TableBody,
@@ -28,13 +23,13 @@ export function MitgliederTable({
   const data = usePreloadedQuery(preloaded);
   const router = useRouter();
 
-  const table = useReactTable({
+  const table = useTable({
+    features,
     data,
     columns,
-    getCoreRowModel: getCoreRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
     initialState: {
       pagination: {
+        pageIndex: 0,
         pageSize: 10,
       },
     },
@@ -108,7 +103,7 @@ export function MitgliederTable({
       </div>
       <div className="flex items-center justify-between px-2">
         <div className="text-sm text-muted-foreground">
-          Seite {table.getState().pagination.pageIndex + 1} von{" "}
+          Seite {table.state.pagination.pageIndex + 1} von{" "}
           {table.getPageCount()} ({data.length} Mitglieder insgesamt)
         </div>
         <div className="flex items-center space-x-2">

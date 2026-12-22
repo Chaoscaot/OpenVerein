@@ -1,4 +1,4 @@
-import { Heading, Link, Section, Text } from "@react-email/components";
+import { Heading, Link, Section, Text } from "react-email";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 

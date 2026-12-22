@@ -53,12 +53,14 @@ export default function LoginPage() {
           setErrorMessage(
             "Die eingegebene Email-Adresse oder das Passwort ist ungültig.",
           );
-          formApi.fieldInfo.email.instance?.setErrorMap({
-            onSubmit: error.message,
-          });
-          formApi.fieldInfo.password.instance?.setErrorMap({
-            onSubmit: error.message,
-          });
+          formApi.fieldInfo.email?.instance?.setMeta((prev) => ({
+            ...prev,
+            errorMap: { ...prev.errorMap, onSubmit: error.message },
+          }));
+          formApi.fieldInfo.password?.instance?.setMeta((prev) => ({
+            ...prev,
+            errorMap: { ...prev.errorMap, onSubmit: error.message },
+          }));
         }
       }
       setSubmitting(false);
