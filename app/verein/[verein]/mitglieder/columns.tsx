@@ -1,7 +1,14 @@
 "use client";
 
 import { Doc } from "@/convex/_generated/dataModel";
-import { ColumnDef } from "@tanstack/react-table";
+import {
+  type ColumnDef,
+  columnVisibilityFeature,
+  createPaginatedRowModel,
+  rowPaginationFeature,
+  rowSelectionFeature,
+  tableFeatures,
+} from "@tanstack/react-table";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -79,7 +86,14 @@ const typLabels: Record<string, string> = {
   ausgeschieden: "Ausgeschieden",
 };
 
-export const columns: ColumnDef<Doc<"mitglied">>[] = [
+export const features = tableFeatures({
+  columnVisibilityFeature,
+  rowPaginationFeature,
+  rowSelectionFeature,
+  paginatedRowModel: createPaginatedRowModel(),
+});
+
+export const columns: ColumnDef<typeof features, Doc<"mitglied">>[] = [
   {
     accessorKey: "nummer",
     header: "Nr.",

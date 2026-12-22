@@ -261,7 +261,7 @@ export default function KasseDetailPage() {
                                                     </Button>
                                                 </PopoverTrigger>
                                                 <PopoverContent className="w-auto p-0">
-                                                    <Calendar mode="single" selected={datum} onSelect={(d) => d && setDatum(d)} initialFocus />
+                                                    <Calendar mode="single" selected={datum} onSelect={(d) => d && setDatum(d)} />
                                                 </PopoverContent>
                                             </Popover>
                                         </div>
